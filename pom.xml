@@ -1,247 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
-
-    <groupId>ing.prometheusreengineer.minecraft</groupId>
-    <artifactId>prometheus</artifactId>
-    <version>2.3.1-lunar</version>
-    <description>The Prometheus patch for Lunar Client.</description>
-
+    <groupId>local.lunarplus</groupId>
+    <artifactId>lunar-plus-only-fabric-26.3-26.4</artifactId>
+    <version>1.1.0</version>
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <lunar.jar>${user.home}/.lunarclient/offline/multiver/lunar.jar</lunar.jar>
+        <mc.version>26.3</mc.version>
+    </properties>
     <repositories>
-        <repository>
-            <id>spongepowered-repo</id>
-            <url>https://repo.spongepowered.org/maven/</url>
-        </repository>
-        <repository>
-            <id>prometheus</id>
-            <url>https://maven.prometheusreengineer.ing/</url>
-        </repository>
-        <repository>
-            <id>fabricmc</id>
-            <url>https://maven.fabricmc.net/</url>
-        </repository>
+        <repository><id>spongepowered-repo</id><url>https://repo.spongepowered.org/maven/</url></repository>
+        <repository><id>fabricmc</id><url>https://maven.fabricmc.net/</url></repository>
     </repositories>
-
     <dependencies>
-        <!-- the Prometheus loader's core puts its copy on the game's class path -->
         <dependency>
-            <groupId>ing.prometheusreengineer.minecraft</groupId>
-            <artifactId>minecraft-lib</artifactId>
-            <!-- compile time only: the API patches use; the game runs the core's copy -->
-            <version>1.1.2</version>
-            <scope>provided</scope>
+            <groupId>net.minecraft</groupId><artifactId>client-classpath</artifactId><version>${mc.version}</version>
+            <scope>system</scope><systemPath>${project.basedir}/lib/${mc.version}/classpath.jar</systemPath>
         </dependency>
         <dependency>
-            <groupId>org.spongepowered</groupId>
-            <artifactId>mixin</artifactId>
-            <version>0.8.7</version>
-            <scope>provided</scope>
+            <groupId>com.moonsworth</groupId><artifactId>lunar</artifactId><version>26.112</version>
+            <scope>system</scope><systemPath>${lunar.jar}</systemPath>
         </dependency>
         <dependency>
-            <groupId>com.google.guava</groupId>
-            <artifactId>guava</artifactId>
-            <version>33.4.0-jre</version>
-            <scope>provided</scope>
+            <groupId>org.spongepowered</groupId><artifactId>mixin</artifactId><version>0.8.7</version><scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm</artifactId>
-            <version>9.7.1</version>
-            <scope>provided</scope>
+            <groupId>org.ow2.asm</groupId><artifactId>asm-tree</artifactId><version>9.7.1</version><scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm-analysis</artifactId>
-            <version>9.7.1</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm-commons</artifactId>
-            <version>9.7.1</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm-tree</artifactId>
-            <version>9.7.1</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.ow2.asm</groupId>
-            <artifactId>asm-util</artifactId>
-            <version>9.7.1</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <!-- The game's own; 1.8.9's is this old. -->
-        <dependency>
-            <groupId>com.google.code.gson</groupId>
-            <artifactId>gson</artifactId>
-            <version>2.2.4</version>
-            <scope>provided</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>ing.prometheusreengineer.verity</groupId>
-            <artifactId>verity-api</artifactId>
-            <version>2.1.0</version>
-        </dependency>
-        <dependency>
-            <groupId>com.moonsworth</groupId>
-            <artifactId>lunar</artifactId>
-            <version>2.23.36-2650</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/lib/lunar.mock.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>5.14.4</version>
-            <scope>test</scope>
+            <groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.14.4</version><scope>test</scope>
         </dependency>
     </dependencies>
-
     <build>
         <resources>
-            <resource>
-                <directory>src/main/resources</directory>
-                <filtering>true</filtering>
-            </resource>
+            <resource><directory>src/main/resources</directory><filtering>true</filtering></resource>
+            <resource><directory>.</directory><includes><include>LICENSE</include></includes></resource>
         </resources>
-
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <version>3.4.2</version>
+                <artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version>
+                <configuration><proc>none</proc></configuration>
+            </plugin>
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId><version>3.5.2</version>
                 <configuration>
-                    <archive>
-                        <addMavenDescriptor>false</addMavenDescriptor>
-                        <manifestFile>src/main/resources/META-INF/MANIFEST.MF</manifestFile>
-                    </archive>
+                    <systemPropertyVariables>
+                        <lunar.dataDir>${project.build.directory}/test-client</lunar.dataDir>
+                        <user.home>${project.build.directory}/test-home</user.home>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
-                <configuration>
-                    <!-- Nothing a test does may reach the real Prometheus folder. -->
-                    <environmentVariables>
-                        <PROMETHEUS_FOLDER>${project.build.directory}/test-prometheus</PROMETHEUS_FOLDER>
-                    </environmentVariables>
-                </configuration>
+                <artifactId>maven-jar-plugin</artifactId><version>3.4.2</version>
+                <configuration><forceCreation>true</forceCreation></configuration>
             </plugin>
-            <!-- Unit test coverage: target/jacoco.exec, reported to target/site/jacoco (index.html, jacoco.xml,
-                 jacoco.csv). prepare-agent sets argLine, which surefire picks up. CI adds the Windows run and the
-                 games (coverage_report.py, from prometheusreengineering/.github). -->
-            <plugin>
-                <groupId>org.jacoco</groupId>
-                <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.14</version>
-                <executions>
-                    <execution>
-                        <id>prepare-agent</id>
-                        <goals>
-                            <goal>prepare-agent</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>report</id>
-                        <phase>test</phase>
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <!-- Two jars are made here, the first only to be merged into the second, which ships.
-                 standalone: a copy of the patch's classes for Lunar on a stock Fabric Loader, where protobuf is in
-                 Lunar's own package (see RuntimePlugin). LegacyCosmetics isn't copied: the entry point starts it, and
-                 both copies finish what it started.
-                 shade: verity-api goes into the jar, relocated, so it can't clash with another mod's copy. -->
+            <!-- Lunar on stock Fabric moves the protobuf API. Package only the two implementations of
+                 the same color hooks. All game classes are provided by the client. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
-                <version>3.6.1</version>
+                <artifactId>maven-shade-plugin</artifactId><version>3.6.1</version>
+                <configuration><createDependencyReducedPom>false</createDependencyReducedPom></configuration>
                 <executions>
                     <execution>
-                        <id>standalone</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
+                        <id>relocated-protobuf</id><phase>package</phase><goals><goal>shade</goal></goals>
                         <configuration>
-                            <createDependencyReducedPom>false</createDependencyReducedPom>
-                            <outputFile>${project.build.directory}/standalone/classes.jar</outputFile>
-                            <artifactSet>
-                                <includes>
-                                    <include>${project.groupId}:${project.artifactId}</include>
-                                </includes>
-                            </artifactSet>
-                            <filters>
-                                <filter>
-                                    <artifact>${project.groupId}:${project.artifactId}</artifact>
-                                    <includes>
-                                        <include>ing/prometheusreengineer/minecraft/lunar/mixin/**</include>
-                                        <include>ing/prometheusreengineer/minecraft/lunar/util/**</include>
-                                        <include>ing/prometheusreengineer/minecraft/lunar/verity/**</include>
-                                    </includes>
-                                    <excludes>
-                                        <exclude>ing/prometheusreengineer/minecraft/lunar/util/LegacyCosmetics*</exclude>
-                                    </excludes>
-                                </filter>
-                            </filters>
+                            <outputFile>${project.build.directory}/alternate/classes.jar</outputFile>
+                            <filters><filter>
+                                <artifact>${project.groupId}:${project.artifactId}</artifact>
+                                <includes><include>local/lunarplus/style/**</include></includes>
+                            </filter></filters>
                             <relocations>
-                                <relocation>
-                                    <pattern>com.google.protobuf</pattern>
-                                    <shadedPattern>com.moonsworth.lunar.libs.protobuf</shadedPattern>
-                                </relocation>
-                                <relocation>
-                                    <pattern>ing.prometheusreengineer.minecraft.lunar</pattern>
-                                    <shadedPattern>ing.prometheusreengineer.minecraft.lunar.standalone</shadedPattern>
-                                    <excludes>
-                                        <exclude>ing.prometheusreengineer.minecraft.lunar.util.LegacyCosmetics*</exclude>
-                                    </excludes>
-                                </relocation>
+                                <relocation><pattern>com.google.protobuf</pattern><shadedPattern>com.moonsworth.lunar.libs.protobuf</shadedPattern></relocation>
+                                <relocation><pattern>local.lunarplus.style</pattern><shadedPattern>local.lunarplus.alternate.style</shadedPattern></relocation>
                             </relocations>
                         </configuration>
                     </execution>
                     <execution>
-                        <id>shade</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
+                        <id>combine</id><phase>package</phase><goals><goal>shade</goal></goals>
                         <configuration>
-                            <createDependencyReducedPom>false</createDependencyReducedPom>
-                            <extraJars>
-                                <extraJar>${project.build.directory}/standalone/classes.jar</extraJar>
-                            </extraJars>
-                            <artifactSet>
-                                <includes>
-                                    <include>ing.prometheusreengineer.verity:verity-api</include>
-                                </includes>
-                            </artifactSet>
-                            <relocations>
-                                <relocation>
-                                    <pattern>ing.prometheusreengineer.verity.api</pattern>
-                                    <shadedPattern>ing.prometheusreengineer.minecraft.lunar.shadow.verity</shadedPattern>
-                                </relocation>
-                            </relocations>
+                            <extraJars><extraJar>${project.build.directory}/alternate/classes.jar</extraJar></extraJars>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
         </plugins>
     </build>
-
-    <properties>
-        <!-- Java 8 class files, and only Java 8 API: a call to anything newer fails the build, not a 1.8.9 game -->
-        <maven.compiler.release>8</maven.compiler.release>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
 </project>

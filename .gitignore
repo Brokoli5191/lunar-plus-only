@@ -1,18 +1,8 @@
-dependency-reduced-pom.xml
-*.iml
-
-target/
+/lib/
+/target/
+*.log
+*.jar
+*.class
 .idea/
-.direnv/
-
-# Verity reports
-verity-report/
-# the loader and its folder, Lunar and the replay, for local Verity runs (.github/scripts/verity_profile.py)
-/loader/
-/loader-src/
-/lib-src/
-/prometheus/
-/lunar/
-/replay/
-
+.vscode/
 __pycache__/

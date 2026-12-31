@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "package": "local.lunarplus.style.mixin",
+  "plugin": "local.lunarplus.LunarRuntime",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["CosmeticColors"],
+  "injectors": {"defaultRequire": 1}
+}

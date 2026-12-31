@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "lunar-plus-only",
+  "name": "Lunar Plus Only",
+  "version": "${project.version}",
+  "environment": "client",
+  "description": "Local wardrobe preferences, crafting recipes, lava fog and rendering fixes for Lunar Client.",
+  "license": "AGPL-3.0-or-later",
+  "mixins": ["plus-only.mixins.json", "plus-only.alternate.mixins.json", "plus-only.fixes.mixins.json"],
+  "depends": {"fabricloader": "*", "minecraft": ["26.3", "26.4"], "java": ">=25"},
+  "breaks": {"prometheus-lunar-fabric": "*", "prometheus-loader": "*"}
+}

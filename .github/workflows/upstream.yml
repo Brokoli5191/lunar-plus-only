@@ -1,0 +1,40 @@
+name: Check Prometheus updates
+on:
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: plus-only-upstream
+jobs:
+  sync:
+    if: github.repository == 'Brokoli5191/lunar-plus-only' && github.ref == 'refs/heads/plus-only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Check allowlist and extract colors from a read-only Git object
+        run: |
+          set -euo pipefail
+          python3 tools/test_upstream.py
+          git fetch --no-tags https://github.com/prometheusreengineering/lunar.git refs/heads/main
+          next=$(git rev-parse 'FETCH_HEAD^{commit}')
+          python3 tools/upstream.py "$next" | tee -a "$GITHUB_STEP_SUMMARY"
+          git add -- UPSTREAM src/main/java/local/lunarplus/style/LocalPlus.java
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Review Prometheus $next and sync Plus palette"
+            git push origin HEAD:refs/heads/plus-only
+          fi
+      - name: Fast-forward the separate upstream branch
+        run: |
+          set -euo pipefail
+          next=$(cat UPSTREAM)
+          git merge-base --is-ancestor origin/main "$next"
+          if git diff --quiet origin/main "$next" -- .github/workflows; then
+            git push origin "$next:refs/heads/main"
+          else
+            echo "Upstream workflows changed. Review before updating main." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

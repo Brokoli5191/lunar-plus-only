@@ -1,70 +1,57 @@
-# lunar
+# Lunar Plus Only für Fabric 26.3 und 26.4
 
-A [Prometheus](https://github.com/prometheusreengineering/prometheus) patch for Lunar Client that unlocks every
-cosmetic, emote, spray and badge in your game, plus Lunar+ and staff mods.
+[Mod herunterladen](https://github.com/Brokoli5191/lunar-plus-only/releases/latest) · [Quellcode der Variante](https://github.com/Brokoli5191/lunar-plus-only/tree/plus-only) · [Prometheus Lunar](https://github.com/prometheusreengineering/lunar)
 
-[![Download Count](https://img.shields.io/github/downloads/prometheusreengineering/lunar/total?style=for-the-badge)](https://github.com/prometheusreengineering/lunar/releases/)
-[![Discord](https://img.shields.io/discord/1197794960985043034?style=for-the-badge&label=Discord&color=rgb(88%2C%20101%2C%20242)%20)](https://discord.gg/BFDWmPfmXg)
-[![Unit tests](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprometheusreengineering%2Flunar%2Fbadges%2Funit-tests.json&style=for-the-badge)](https://github.com/prometheusreengineering/lunar/actions/workflows/verity.yml)
-[![Verity](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprometheusreengineering%2Flunar%2Fbadges%2Fgames.json&style=for-the-badge)](https://github.com/prometheusreengineering/lunar/actions/workflows/verity.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fprometheusreengineering%2Flunar%2Fbadges%2Fcoverage.json&style=for-the-badge)](https://github.com/prometheusreengineering/lunar/actions/workflows/verity.yml)
+Inoffizielle Variante für Lunar Client **26.112**. Die Mod verwendet die echte Garderobe. Sie bringt eine lokale Farbauswahl, Cloth Cloak für eigene Capes und einige Anzeige- und Rezeptbuchfunktionen mit. Es gibt keinen Auto-Updater im Spiel. Ein Plus-Abonnement und serverseitige Vorteile wie Rabatte entstehen dadurch nicht.
 
-## Compatibility
+## Installation
 
-| Loader | Versions      |
-|:-------|---------------|
-| Forge  | 1.8.9, 1.12.2 |
-| Fabric | 1.16.5+       |
+1. Im Lunar-Launcher das Fabric-Profil für Minecraft 26.3 oder 26.4 auswählen.
+2. Frühere Versionen von Lunar Plus Only, Prometheus und den Prometheus-Loader deaktivieren. Bei BactroMod die überlappenden Riptide- und Nebeloptionen ausschalten oder BactroMod deaktivieren.
+3. Nur die JAR aus den Releases dieses Forks hinzufügen und den Client vollständig neu starten.
+4. Im Locker ein eigenes Outfit wählen. Alte lokal erzeugte Prometheus-Outfits bleiben unberührt.
 
-That's every Forge and Fabric version Lunar Client ships. Its other versions load no mods, so
-Prometheus can't run there.
+## Einstellungen
 
-> [!IMPORTANT]
-> This repo's releases aren't for you to download: they're for the
-> [Prometheus loader](https://github.com/prometheusreengineering/prometheus/releases/latest), which installs
-> them for you.
+| Funktion | Verhalten |
+| --- | --- |
+| Fog → Fog Density → Lava Fog Density | Direkt unter Water Fog Density. Das Fog-Modul muss aktiv sein. 0,5 ist die Voreinstellung, 1,0 entspricht dem normalen Nebel. Die Skala von 0,1 bis 1,8 lässt immer Restnebel zu. Wasser, Feuer-Overlay und Lava-Farbe bleiben unabhängig davon. |
+| Glint Colorizer | Die moderne Glanzfarbe gilt auch für getragene Rüstung, Rüstungsbesätze sowie normale und gemusterte Schilde. Die Texturen kommen aus dem aktiven Ressourcenpaket. |
+| Lunar-Schildmodelle | Die zusätzliche Glanzschicht wird beim 3D-Modell ausgelassen, damit sie keine transparenten Flächen überdeckt. Schildsymbol, Blocken und Verzauberung bleiben erhalten. |
+| Riptide | Bei der Drehung mit dem Dreizack behält die Schildhand ihre normale Haltung. |
+| Rezeptbuch | In der eigenen Einzelspielerwelt sind alle regulären Crafting-Rezepte der Welt für die Sitzung verfügbar. Der gespeicherte Freischaltstand und LAN-Gäste bleiben unverändert. |
+| Multiplayer | Fehlende Vanilla-Rezepte erscheinen als anklickbare Bauvorlage im normalen Buch. Der Server bestimmt das automatische Einfüllen. Eigene Serverrezepte erscheinen, sobald der Server sie sendet. |
 
-## Features
+Für die vollständige Liste den Filter „Nur herstellbar“ ausschalten. Im 2×2-Feld zeigt Minecraft nur passende Rezepte, an der Werkbank auch 3×3-Rezepte. Die lokalen Vorlagen können bei geänderten Serverrezepten abweichen.
 
-- **Every cosmetic, emote, spray and badge unlocked**, so you can equip anything Lunar offers.
-- **Lunar+ unlocked**: every plus icon color, the logo colors and cloth cloaks.
-- **Staff mods on every server**, such as Xray, which Lunar normally enables only where a server allows it.
-- **What you equip is kept**: outfits, emotes, sprays, your badge and Lunar+ colors are saved on this computer and
-  come back after a restart.
-- **Nothing goes away**: a cosmetic, emote, spray or badge Lunar stops offering stays in your game.
-- **Safe across Lunar updates**: if an update moves something Prometheus hooks into, that feature stays locked
-  instead of crashing your game.
-- **Checked on every Lunar version**: every Forge and Fabric version Lunar ships is started in game every day.
+## Garderobe und Sichtbarkeit
 
-> [!NOTE]
-> Everything is unlocked in your game only. Lunar's servers never see what you equip with Prometheus, so other players
-> don't either.
+Lunar verwaltet weiterhin Cosmetics, Outfits, Favoriten und Privatsphäre. Andere Lunar-Spieler können angelegte eigene Cosmetics im üblichen Rahmen sehen. Die Mod erzwingt keine Anzeige. Plus- und Logo-Farben, das Ausblenden des Plus-Symbols und die zusätzliche Cape-Physik ohne Abo sind lokal. Die Einstellungen dafür liegen unter `settings/lunar-plus-only.properties` im Lunar-Datenordner. Die Mod enthält keine zusätzlichen Cosmetics, Staff-Mods oder eigenen Netzwerkdienste.
 
-## Files
+Beachte die [Lunar-Nutzungsbedingungen](https://www.lunarclient.com/legal/terms) und die Regeln des jeweiligen Servers.
 
-Prometheus keeps its files in one folder, shared by every instance and launcher:
+## Updates
 
-| OS      | Folder                                                 |
-|:--------|--------------------------------------------------------|
-| Windows | `%APPDATA%\.minecraft\prometheus`                       |
-| macOS   | `~/Library/Application Support/prometheus`             |
-| Linux   | `~/.local/share/prometheus`, or under `$XDG_DATA_HOME`  |
+Der Standardbranch `plus-only` enthält den eigenständigen Build. `main` dient als Vergleich mit dem vollständigen Prometheus-Projekt und enthält dessen ursprüngliche Funktionen. Für diese Variante immer die Releases aus `plus-only` verwenden.
 
-To use another folder, set the `PROMETHEUS_FOLDER` environment variable. Inside it:
+[GitHub Actions](https://github.com/Brokoli5191/lunar-plus-only/actions/workflows/upstream.yml) prüft täglich und auf manuellen Aufruf neue Commits im Originalprojekt. Der Abgleich übernimmt ausschließlich die als RGB-Zahlen geprüfte Plus-Palette und protokolliert den geprüften Commit in [UPSTREAM](UPSTREAM). Er kann `main` vorspulen, solange sich die fremden Workflows nicht geändert haben. Er führt keinen fremden Quellcode aus. Weitere Fehlerkorrekturen und Änderungen an Lunar-Klassennamen erfordern eine manuelle Portierung und neue Tests. Der Abgleich veröffentlicht und installiert keine JAR.
 
-| File                 | What it holds                                                                |
-|:---------------------|------------------------------------------------------------------------------|
-| `lunar/`             | What you equip: outfits, emotes, sprays, your badge, Lunar+ and logo colors. `gone.json` is what Lunar no longer offers. |
-| `logs/lunar.log`     | What Prometheus did, and anything it had to skip. Attach it to bug reports.  |
+## Lokaler Build
 
-## Disclaimer
+Voraussetzungen sind JDK 25, Maven 3.9, Python 3.10+ und eine eigene lokale Installation von Lunar 26.112. Zum Kompilieren und Testen wird standardmäßig `~/.lunarclient/offline/multiver/lunar.jar` verwendet. Bei Bedarf den absoluten Pfad über `-Dlunar.jar=...` angeben. Die Minecraft-Abhängigkeiten werden anhand der offiziellen Versionsmetadaten geprüft und nur lokal unter `lib/` abgelegt.
 
-This project is intended for educational purposes only. We are not responsible for any damage caused by this project.
+```sh
+python tools/prepare.py 26.3 26.4
+python tools/test_upstream.py
+mvn -B package
+```
 
-Prometheus is not affiliated with or endorsed by Lunar Client or its developers. Lunar Client and its cosmetics belong
-to their owners. Using Prometheus may go against Lunar Client's terms of service: you use it at your own risk,
-including to your Lunar Client account.
+Die fertige JAR liegt in `target/`. Die Datei mit dem Präfix `original-` ist ein Zwischenergebnis. Der Build bündelt weder Minecraft noch Lunar.
 
-## License
+Für die isolierten Windows-Tests `smoke/Run.ps1 -FixtureRoot <Verzeichnis>` mit gesetztem `JAVA_HOME` ausführen. Dort werden `fabric-loader-0.20.1.jar` und die zugehörigen ASM- und Mixin-Bibliotheken in `fabric-libs/` erwartet. Die beiden `lunar-platform-mappings-v26_3.jar` und `lunar-platform-mappings-v26_4.jar` kommen aus der eigenen Lunar-Installation oder dem Testverzeichnis.
 
-AGPL-3.0-or-later © Prometheus Reengineering
+Getestet werden unter anderem Outfit-Wechsel an einer simulierten Gegenstelle, geladene Mixins, Farbberechnung und Vanilla-Rezepte mit geladenen Item-Tags. Ein Test im laufenden Spiel mit Grafiktreiber, persönlichen Ressourcenpaketen und einem zweiten Konto bleibt erforderlich, um das sichtbare Ergebnis zu bestätigen.
+
+## Herkunft
+
+Die Farbpalette und der Ansatz für die beiden Protobuf-Varianten stammen aus [Prometheus Lunar v2.3.1](https://github.com/prometheusreengineering/lunar/tree/dc04ca7fa6e37ae1af42ca8b09ecc382def32d4f). Der Riptide-Fix orientiert sich am [Verhalten von BactroMod](https://github.com/Bactrosaurus/bactromod). Diese Variante verwendet einen eigenen Fabric-Mixin und benötigt BactroMod nicht. Die Änderungen an Garderobe, Darstellung, Rezeptbuch und Build wurden am 31.12.2026 für diesen Fork erstellt. Lizenz AGPL-3.0-or-later, siehe [LICENSE](LICENSE).
