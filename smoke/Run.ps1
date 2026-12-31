@@ -14,7 +14,8 @@ New-Item -ItemType Directory -Force -Path $serviceDir | Out-Null
 Set-Content -LiteralPath "$serviceDir/net.fabricmc.loader.impl.game.GameProvider" -Value 'check.CheckFabric' -Encoding ascii
 & "$Jdk/bin/javac.exe" -proc:none -cp "$loader;$FixtureRoot/fabric-libs/*" -d $fixture "$PSScriptRoot/CheckFabric.java"
 if ($LASTEXITCODE -ne 0) {throw 'Test adapter compilation failed'}
-$artifact = (Get-Item "$root/target/lunar-plus-only-fabric-26.3-26.4-1.1.0.jar").FullName
+$version = ([xml](Get-Content "$root/pom.xml" -Raw)).project.version
+$artifact = (Get-Item "$root/target/lunar-plus-only-fabric-26.3-26.4-$version.jar").FullName
 & "$Jdk/bin/javac.exe" -proc:none -implicit:none -sourcepath "$fixture" -cp "$Lunar" -d $probe "$PSScriptRoot/WardrobeProbe.java"
 if ($LASTEXITCODE -ne 0) {throw 'Probe compilation failed'}
 foreach ($v in '26.3','26.4') {

@@ -2,6 +2,11 @@ package probe;
 
 import local.lunarplus.fixes.RecipeCatalog;
 import net.minecraft.SharedConstants;
+import net.minecraft.client.renderer.ShaderDefines;
+import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.rendertype.TextureTransform;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,11 +18,13 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.crafting.display.RecipeDisplayEntry;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
 import java.util.List;
+import java.util.Map;
 
 public final class RecipeProbe {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws ReflectiveOperationException {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
+        checkShieldMaterial();
         var vanilla = ServerPacksSource.createVanillaPackSource().fullResources();
         try (var resources = new MultiPackResourceManager(PackType.SERVER_DATA, List.of(vanilla))) {
             var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
@@ -38,5 +45,33 @@ public final class RecipeProbe {
         long duplicates = RecipeCatalog.merge(loadedAgain, all).size() - all.size();
         if (duplicates > 0) throw new AssertionError("Duplicate previews: " + duplicates);
         System.out.println("PASS catalog, negative IDs and server precedence");
+    }
+
+    private static Object field(Object owner, String name) throws ReflectiveOperationException {
+        var f = owner.getClass().getDeclaredField(name);
+        f.setAccessible(true);
+        return f.get(owner);
+    }
+
+    private static void checkShieldMaterial() throws ReflectiveOperationException {
+        var id = Identifier.fromNamespaceAndPath("lunar", "probe/shield.png");
+        var type = RenderTypes.armorCutoutNoCullGlint(id);
+        var setup = field(type, "state");
+        if (field(setup, "textureTransform") != TextureTransform.ARMOR_ENTITY_GLINT_TEXTURING)
+            throw new AssertionError("Wrong glint transform");
+        var textures = (Map<?, ?>) field(setup, "textures");
+        if (!id.equals(field(textures.get("Sampler0"), "location")) ||
+                !ItemFeatureRenderer.ENCHANTED_GLINT_ARMOR.equals(field(textures.get("GlintSampler"), "location")))
+            throw new AssertionError("Missing shield or armor texture");
+        Object pipeline;
+        try {
+            pipeline = field(type, "nonOitPipeline"); // 26.4
+        } catch (NoSuchFieldException older) {
+            pipeline = field(setup, "pipeline"); // 26.3
+        }
+        var defines = (ShaderDefines) pipeline.getClass().getMethod("getShaderDefines").invoke(pipeline);
+        if (!defines.flags().contains("GLINT") || !(Float.parseFloat(defines.values().get("ALPHA_CUTOUT")) > 0))
+            throw new AssertionError("No glint or alpha test");
+        System.out.println("PASS shield material, armor glint and alpha cutout");
     }
 }

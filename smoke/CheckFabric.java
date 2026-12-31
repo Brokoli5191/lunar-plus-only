@@ -38,6 +38,8 @@ public final class CheckFabric implements GameProvider {
             for (String target : List.of(
                     "com.moonsworth.lunar.client.szqtukmelnhzeu.nfqkzzifmvsonp.dqbagfpszzxphi.rvcbflfivcgxqe",
                     "com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.hltwtutvxkhjxp",
+                    "com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.iuwrzvtzosljcy",
+                    "com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.sbewvddcffqeum",
                     "net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer",
                     "net.minecraft.client.renderer.rendertype.RenderSetup",
                     "net.minecraft.client.renderer.texture.TextureManager",
@@ -51,7 +53,22 @@ public final class CheckFabric implements GameProvider {
                     throw new AssertionError("Mixin missing on " + target);
                 System.out.println("PASS transformed " + target);
             }
+            checkShieldMarker(cl);
             System.out.println("PASS Plus Only on Fabric " + version);
         } catch (Exception e) { throw new RuntimeException(e); }
+    }
+
+    private static void checkShieldMarker(ClassLoader loader) throws ReflectiveOperationException {
+        var type = Class.forName("com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.iuwrzvtzosljcy", true, loader);
+        var ctor = Arrays.stream(type.getConstructors()).filter(c -> c.getParameterCount() == 3).findFirst().orElseThrow();
+        Object shield = ctor.newInstance(null, null, null);
+        Object other = ctor.newInstance(null, null, null);
+        var marker = Class.forName("local.lunarplus.fixes.ShieldFoil", true, loader);
+        var read = marker.getMethod("plusOnly$isShield");
+        if ((boolean) read.invoke(shield)) throw new AssertionError("Unexpected shield flag");
+        marker.getMethod("plusOnly$markShield").invoke(shield);
+        if (!(boolean) read.invoke(shield) || (boolean) read.invoke(other))
+            throw new AssertionError("Shared glint state");
+        System.out.println("PASS independent shield and other item submissions");
     }
 }
