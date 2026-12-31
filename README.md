@@ -17,9 +17,9 @@ Inoffizielle Variante für Lunar Client **26.112**. Die Mod verwendet die echte 
 
 | Funktion | Verhalten |
 | --- | --- |
-| Fog → Fog Density → Lava Fog Density | Direkt unter Water Fog Density. Das Fog-Modul muss aktiv sein. 0,5 ist die Voreinstellung, 1,0 entspricht dem normalen Nebel. Die Skala von 0,1 bis 1,8 lässt immer Restnebel zu. Wasser, Feuer-Overlay und Lava-Farbe bleiben unabhängig davon. |
+| Fog → Fog Density → Lava Fog Density | Direkt unter Water Fog Density. Das Fog-Modul muss aktiv sein. Bei 0,00 entfällt der zusätzliche Lavanebel bis zur normalen Sichtgrenze. 0,50 verdoppelt die Sichtweite in Lava und 1,00 entspricht dem normalen Nebel. 1,80 ist die höchste Dichte. Das Profil behält seinen bisherigen Wert. Wasser und Feuer-Overlay bleiben unverändert. |
 | Glint Colorizer | Die moderne Glanzfarbe gilt auch für getragene Rüstung, Rüstungsbesätze sowie normale und gemusterte Schilde. Die Texturen kommen aus dem aktiven Ressourcenpaket. |
-| Lunar-Schildmodelle | Ab 1.1.1 nutzen verzauberte Custom-Schilde den animierten Rüstungsglanz und dieselbe Farbe aus Glint Colorizer. Ein gemeinsamer Renderdurchlauf für Schild und Glanz spart transparente Pixel aus. Es gibt keinen zusätzlichen Schalter. Schildsymbol, Blocken und Verzauberung bleiben erhalten. |
+| Lunar-Schildmodelle | Verzauberte Custom-Schilde nutzen den animierten Rüstungsglanz und dieselbe Farbe aus Glint Colorizer. Ab 1.1.3 verwirft der Shader transparente Pixel und der Renderer blendet abgewandte Flächen aus. So konkurrieren Vorder- und Rückseiten flacher Modellteile beim Bewegen nicht mehr um denselben Bildpunkt. Schildsymbol, Blocken und Verzauberung bleiben erhalten. |
 | Riptide | Bei der Drehung mit dem Dreizack behält die Schildhand ihre normale Haltung. |
 | Rezeptbuch | In der eigenen Einzelspielerwelt sind alle regulären Crafting-Rezepte der Welt für die Sitzung verfügbar. Der gespeicherte Freischaltstand und LAN-Gäste bleiben unverändert. |
 | Multiplayer | Fehlende Vanilla-Rezepte erscheinen als anklickbare Bauvorlage im normalen Buch. Der Server bestimmt das automatische Einfüllen. Eigene Serverrezepte erscheinen, sobald der Server sie sendet. |
@@ -52,7 +52,7 @@ Die fertige JAR liegt in `target/`. Die Datei mit dem Präfix `original-` ist ei
 
 Für die isolierten Windows-Tests `smoke/Run.ps1 -FixtureRoot <Verzeichnis>` mit gesetztem `JAVA_HOME` ausführen. Dort werden `fabric-loader-0.20.1.jar` und die zugehörigen ASM- und Mixin-Bibliotheken in `fabric-libs/` erwartet. Die beiden `lunar-platform-mappings-v26_3.jar` und `lunar-platform-mappings-v26_4.jar` kommen aus der eigenen Lunar-Installation oder dem Testverzeichnis.
 
-Getestet werden unter anderem Outfit-Wechsel an einer simulierten Gegenstelle, geladene Mixins, Farbberechnung und Vanilla-Rezepte mit geladenen Item-Tags. Die Schildtests prüfen getrennte Glanzzustände und das Minecraft-Material mit Schildtextur, Rüstungsglanz und Alphatest. Ein simulierter Grafikprozessor prüft den ersten Bildaufbau, Farbwechsel und das Neuladen von Ressourcenpaketen. Er meldet einen Fehler, wenn während des Zeichnens eine Textur hochgeladen wird. Der Alphatest kann halbtransparente Bereiche anders darstellen. Ein Test im laufenden Spiel mit Grafiktreiber, persönlichen Ressourcenpaketen und einem zweiten Konto bleibt erforderlich, um das sichtbare Ergebnis zu bestätigen.
+Getestet werden unter anderem Outfit-Wechsel an einer simulierten Gegenstelle, geladene Mixins, Farbberechnung und Vanilla-Rezepte mit geladenen Item-Tags. Die Schildtests prüfen Rückseiten, Tiefenversatz, getrennte Glanzzustände und das Minecraft-Material mit Schildtextur, Rüstungsglanz und Alphatest. Ein simulierter Grafikprozessor prüft den ersten Bildaufbau, Farbwechsel und das Neuladen von Ressourcenpaketen. Er meldet einen Fehler, wenn während des Zeichnens eine Textur hochgeladen wird. Der Nebeltest prüft mehrere Dichtewerte, Feuerresistenz und die Zuschauerperspektive. Die tatsächliche Darstellung einzelner Schilde, insbesondere halbtransparenter Teile, muss im Spiel geprüft werden.
 
 ## Herkunft
 

@@ -4,7 +4,7 @@ import com.moonsworth.lunar.client.zbyormkebtwscz.jlwjtrrmspauos.owghpajxrqcnbg.
 import com.moonsworth.lunar.dqzijtbjmcqnnv.kqsgbmqrcnszsl.tlvrtqfpxbycdb.rmlrjopgeicwcm;
 import local.lunarplus.fixes.ShieldFoil;
 import local.lunarplus.fixes.GlintTextures;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import local.lunarplus.fixes.ShieldMaterial;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -36,7 +36,7 @@ abstract class ShieldRenderer {
         if (texture == null) return;
         Identifier id = (Object) texture instanceof Identifier key ? key
                 : Identifier.fromNamespaceAndPath(texture.bridge$getDomain(), texture.bridge$getPath());
-        var combined = RenderTypes.armorCutoutNoCullGlint(id);
+        var combined = ShieldMaterial.forTexture(id);
         if (combined instanceof rmlrjopgeicwcm lunarType) {
             draw.set(2, lunarType);
         }

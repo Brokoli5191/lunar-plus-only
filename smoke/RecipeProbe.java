@@ -56,7 +56,11 @@ public final class RecipeProbe {
 
     private static void checkShieldMaterial() throws ReflectiveOperationException {
         var id = Identifier.fromNamespaceAndPath("lunar", "probe/shield.png");
-        var type = RenderTypes.armorCutoutNoCullGlint(id);
+        var type = local.lunarplus.fixes.ShieldMaterial.forTexture(id);
+        if (type == null || type == RenderTypes.itemCutoutGlint(id) ||
+                type != local.lunarplus.fixes.ShieldMaterial.forTexture(id) ||
+                type.format() != RenderTypes.armorCutoutNoCullGlint(id).format())
+            throw new AssertionError("Invalid shield material or vertex format");
         var setup = field(type, "state");
         if (field(setup, "textureTransform") != TextureTransform.ARMOR_ENTITY_GLINT_TEXTURING)
             throw new AssertionError("Wrong glint transform");
@@ -73,6 +77,10 @@ public final class RecipeProbe {
         var defines = (ShaderDefines) pipeline.getClass().getMethod("getShaderDefines").invoke(pipeline);
         if (!defines.flags().contains("GLINT") || !(Float.parseFloat(defines.values().get("ALPHA_CUTOUT")) > 0))
             throw new AssertionError("No glint or alpha test");
-        System.out.println("PASS shield material, armor glint and alpha cutout");
+        if (!Boolean.TRUE.equals(pipeline.getClass().getMethod("isCull").invoke(pipeline)))
+            throw new AssertionError("Shield backfaces would still render");
+        if (field(setup, "layeringTransform") != net.minecraft.client.renderer.rendertype.LayeringTransform.NO_LAYERING)
+            throw new AssertionError("Unexpected armor depth offset on shield");
+        System.out.println("PASS culled shield, no depth offset, armor animation, glint and alpha cutout");
     }
 }

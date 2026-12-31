@@ -42,6 +42,7 @@ public final class CheckFabric implements GameProvider {
                     "com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.sbewvddcffqeum",
                     "net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer",
                     "net.minecraft.client.renderer.GameRenderer",
+                    "net.minecraft.client.renderer.fog.environment.LavaFogEnvironment",
                     "net.minecraft.client.renderer.rendertype.RenderSetup",
                     "net.minecraft.client.renderer.texture.TextureManager",
                     "net.minecraft.client.ClientRecipeBook",
@@ -55,6 +56,7 @@ public final class CheckFabric implements GameProvider {
                 System.out.println("PASS transformed " + target);
             }
             checkShieldMarker(cl);
+            checkLavaFog(cl);
             System.out.println("PASS Plus Only on Fabric " + version);
         } catch (Exception e) { throw new RuntimeException(e); }
     }
@@ -71,5 +73,44 @@ public final class CheckFabric implements GameProvider {
         if (!(boolean) read.invoke(shield) || (boolean) read.invoke(other))
             throw new AssertionError("Shared glint state");
         System.out.println("PASS independent shield and other item submissions");
+    }
+
+    // Exercise the actual post-vanilla hook exported by Fabric, with a live slider stub.
+    private static void checkLavaFog(ClassLoader loader) throws ReflectiveOperationException {
+        var envType = Class.forName("net.minecraft.client.renderer.fog.environment.LavaFogEnvironment", true, loader);
+        var dataType = Class.forName("net.minecraft.client.renderer.fog.FogData", true, loader);
+        var holder = Class.forName("local.lunarplus.fixes.LavaFog", true, loader);
+        var option = Class.forName("local.lunarplus.fixes.LavaFog$Setting", true, loader);
+        var lunar = Class.forName("com.moonsworth.lunar.client.szqtukmelnhzeu.nfqkzzifmvsonp.dqbagfpszzxphi.rvcbflfivcgxqe", false, loader);
+        if (!option.isAssignableFrom(lunar)) throw new AssertionError("Missing Lunar slider binding");
+        var instance = envType.getConstructor().newInstance();
+        var apply = Arrays.stream(envType.getDeclaredMethods())
+                .filter(m -> m.getName().endsWith("plusOnly$applyLavaDensity")).findFirst().orElseThrow();
+        apply.setAccessible(true);
+        float[] current = { 1f };
+        Object slider = java.lang.reflect.Proxy.newProxyInstance(loader, new Class<?>[] {option},
+                (proxy, method, args) -> current[0]);
+        holder.getMethod("bind", option).invoke(null, slider);
+        // density, vanilla start, vanilla end, expected start, expected end
+        for (float[] sample : new float[][] {
+                {1f, 0.25f, 1f, 0.25f, 1f}, {0f, 0.25f, 1f, 272f, 288f},
+                {0.003f, 0f, 5f, 272f, 288f}, {0.1f, 0.25f, 1f, 2.5f, 10f},
+                {0.5f, 0f, 5f, 0f, 10f}, {1.8f, 0.25f, 1f, 0.25f / 1.8f, 1f / 1.8f},
+                {0f, -8f, 128f, -8f, 128f}, {Float.NaN, 0.25f, 1f, 0.25f, 1f}}) {
+            current[0] = sample[0];
+            Object fog = dataType.getConstructor().newInstance();
+            dataType.getField("environmentalStart").setFloat(fog, sample[1]);
+            for (String end : List.of("environmentalEnd", "cloudEnd", "skyEnd"))
+                dataType.getField(end).setFloat(fog, sample[2]);
+            dataType.getField("renderDistanceEnd").setFloat(fog, 256f);
+            apply.invoke(instance, fog, null, null, 256f, null, null);
+            if (dataType.getField("environmentalStart").getFloat(fog) != sample[3] ||
+                    dataType.getField("renderDistanceEnd").getFloat(fog) != 256f)
+                throw new AssertionError("Wrong lava or view distance for " + current[0]);
+            for (String end : List.of("environmentalEnd", "cloudEnd", "skyEnd"))
+                if (dataType.getField(end).getFloat(fog) != sample[4])
+                    throw new AssertionError("Wrong " + end + " for " + current[0]);
+        }
+        System.out.println("PASS lava 0.00 to 1.80, fire resistance, spectator, unchanged view limit");
     }
 }
