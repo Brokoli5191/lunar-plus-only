@@ -21,10 +21,11 @@ import java.util.List;
 import java.util.Map;
 
 public final class RecipeProbe {
-    public static void main(String[] args) throws ReflectiveOperationException {
+    public static void main(String[] args) throws ReflectiveOperationException, java.io.IOException {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
         checkShieldMaterial();
+        local.lunarplus.fixes.GlintProbe.verify();
         var vanilla = ServerPacksSource.createVanillaPackSource().fullResources();
         try (var resources = new MultiPackResourceManager(PackType.SERVER_DATA, List.of(vanilla))) {
             var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);

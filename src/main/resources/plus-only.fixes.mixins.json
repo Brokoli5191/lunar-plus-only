@@ -3,7 +3,7 @@
   "package": "local.lunarplus.fixes.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": ["LavaDensity", "FoilMarker", "CustomShield", "ShieldRenderer",
-             "RiptidePose", "EquipmentGlint", "TextureCleanup",
+             "RiptidePose", "GlintFrame", "EquipmentGlint", "TextureCleanup",
              "LocalRecipeBook", "RecipePreview", "WorldRecipes"],
   "injectors": {"defaultRequire": 1}
 }

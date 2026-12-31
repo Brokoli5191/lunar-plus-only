@@ -41,6 +41,7 @@ public final class CheckFabric implements GameProvider {
                     "com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.iuwrzvtzosljcy",
                     "com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.sbewvddcffqeum",
                     "net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer",
+                    "net.minecraft.client.renderer.GameRenderer",
                     "net.minecraft.client.renderer.rendertype.RenderSetup",
                     "net.minecraft.client.renderer.texture.TextureManager",
                     "net.minecraft.client.ClientRecipeBook",

@@ -4,6 +4,8 @@
 
 Inoffizielle Variante für Lunar Client **26.112**. Die Mod verwendet die echte Garderobe. Sie bringt eine lokale Farbauswahl, Cloth Cloak für eigene Capes und einige Anzeige- und Rezeptbuchfunktionen mit. Es gibt keinen Auto-Updater im Spiel. Ein Plus-Abonnement und serverseitige Vorteile wie Rabatte entstehen dadurch nicht.
 
+**Bitte 1.1.1 durch 1.1.2 oder neuer ersetzen.** In 1.1.1 konnte ein verzaubertes Lunar-Schild beim ersten Zeichnen den Client mit „Uploading texture“ zum Absturz bringen. Seit 1.1.2 lädt die Mod die Glanztexturen vor dem Zeichnen. Solange die Textur fehlt, wird das Schild ohne zusätzliche Glanzschicht dargestellt.
+
 ## Installation
 
 1. Im Lunar-Launcher das Fabric-Profil für Minecraft 26.3 oder 26.4 auswählen.
@@ -50,7 +52,7 @@ Die fertige JAR liegt in `target/`. Die Datei mit dem Präfix `original-` ist ei
 
 Für die isolierten Windows-Tests `smoke/Run.ps1 -FixtureRoot <Verzeichnis>` mit gesetztem `JAVA_HOME` ausführen. Dort werden `fabric-loader-0.20.1.jar` und die zugehörigen ASM- und Mixin-Bibliotheken in `fabric-libs/` erwartet. Die beiden `lunar-platform-mappings-v26_3.jar` und `lunar-platform-mappings-v26_4.jar` kommen aus der eigenen Lunar-Installation oder dem Testverzeichnis.
 
-Getestet werden unter anderem Outfit-Wechsel an einer simulierten Gegenstelle, geladene Mixins, Farbberechnung und Vanilla-Rezepte mit geladenen Item-Tags. Die Schildtests prüfen getrennte Glanzzustände und das Minecraft-Material mit Schildtextur, Rüstungsglanz und Alphatest. Der Alphatest kann halbtransparente Bereiche anders darstellen. Ein Test im laufenden Spiel mit Grafiktreiber, persönlichen Ressourcenpaketen und einem zweiten Konto bleibt erforderlich, um das sichtbare Ergebnis zu bestätigen.
+Getestet werden unter anderem Outfit-Wechsel an einer simulierten Gegenstelle, geladene Mixins, Farbberechnung und Vanilla-Rezepte mit geladenen Item-Tags. Die Schildtests prüfen getrennte Glanzzustände und das Minecraft-Material mit Schildtextur, Rüstungsglanz und Alphatest. Ein simulierter Grafikprozessor prüft den ersten Bildaufbau, Farbwechsel und das Neuladen von Ressourcenpaketen. Er meldet einen Fehler, wenn während des Zeichnens eine Textur hochgeladen wird. Der Alphatest kann halbtransparente Bereiche anders darstellen. Ein Test im laufenden Spiel mit Grafiktreiber, persönlichen Ressourcenpaketen und einem zweiten Konto bleibt erforderlich, um das sichtbare Ergebnis zu bestätigen.
 
 ## Herkunft
 
