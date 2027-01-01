@@ -36,6 +36,8 @@ public final class CheckFabric implements GameProvider {
         try {
             Class.forName("probe.WardrobeProbe", true, cl).getMethod("run").invoke(null);
             for (String target : List.of(
+                    "com.moonsworth.lunar.client.szqtukmelnhzeu.nfqkzzifmvsonp.fieoblgxoyjelv.rqulbagwbedbcc",
+                    "net.minecraft.client.Minecraft",
                     "com.moonsworth.lunar.client.fezrnkshcocqyz.ptqluowbnpxkso.ymcojylhbgyccw",
                     "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList",
                     "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen",

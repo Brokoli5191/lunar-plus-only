@@ -5,6 +5,7 @@
   "client": ["LavaDensity", "LavaEnvironment", "FoilMarker", "CustomShield", "ShieldRenderer",
              "RiptidePose", "GlintFrame", "EquipmentGlint", "TextureCleanup",
              "LocalRecipeBook", "RecipePreview", "WorldRecipes",
-             "ModuleList", "ServerListWorkers", "InventorySort"],
+             "ModuleList", "ServerListWorkers", "InventorySort",
+             "OperatorSpeclook", "OperatorSessionTick"],
   "injectors": {"defaultRequire": 1}
 }

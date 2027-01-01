@@ -36,6 +36,15 @@ foreach ($v in '26.3','26.4') {
     & "$Jdk/bin/java.exe" "-Djava.awt.headless=true" "-Dmixin.debug.export=true" "-Dcheck.version=$v" "-Dcheck.libraries=$files" "-Duser.home=$game" "-Dlunar.dataDir=$game/data" -cp "$fixture;$loader;$FixtureRoot/fabric-libs/*" net.fabricmc.loader.impl.launch.knot.KnotClient *> smoke.log
     Get-Content smoke.log -Tail 18
     if ($LASTEXITCODE -ne 0 -or !(Select-String -Quiet -SimpleMatch "PASS Plus Only on Fabric $v" -Path smoke.log)) {throw "Test failed for $v"}
+    # Keep the simulated client classes off the classpath of the other probes and out of the JAR.
+    $operator = "$game/operator-test"
+    $operatorClasspath = "$game/.mixin.out/class;$loader;$FixtureRoot/fabric-libs/*;$files;$artifact"
+    $operatorSources = (Get-ChildItem "$PSScriptRoot/operator" -Filter '*.java').FullName
+    & "$Jdk/bin/javac.exe" -proc:none -cp "$operatorClasspath" -d $operator $operatorSources
+    if ($LASTEXITCODE -ne 0) {throw 'Operator probe compilation failed'}
+    & "$Jdk/bin/java.exe" "-Duser.home=$game" "-Dlunar.dataDir=$game/data" "-Djava.awt.headless=true" -cp "$operator;$operatorClasspath" OperatorProbe *> operator.log
+    Get-Content operator.log -Tail 4
+    if ($LASTEXITCODE -ne 0 -or !(Select-String -Quiet -SimpleMatch "PASS Speclook" -Path operator.log)) {throw "Operator probe failed for $v"}
     & "$Jdk/bin/javac.exe" -proc:none -cp "$root/lib/$v/classpath.jar;$artifact" -d $probe "$PSScriptRoot/RecipeProbe.java" "$PSScriptRoot/GlintProbe.java"
     if ($LASTEXITCODE -ne 0) {throw 'Recipe probe compilation failed'}
     & "$Jdk/bin/java.exe" "-Duser.home=$game" "-Djava.awt.headless=true" -cp "$root/lib/$v/classpath.jar;$artifact;$probe" probe.RecipeProbe *> recipes.log

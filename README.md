@@ -6,7 +6,7 @@ Inoffizielle Variante für Lunar Client **26.112**. Die Mod verwendet die echte 
 
 **Bitte 1.1.1 durch 1.1.2 oder neuer ersetzen.** In 1.1.1 konnte ein verzaubertes Lunar-Schild beim ersten Zeichnen den Client mit „Uploading texture“ zum Absturz bringen. Seit 1.1.2 lädt die Mod die Glanztexturen vor dem Zeichnen. Solange die Textur fehlt, wird das Schild ohne zusätzliche Glanzschicht dargestellt.
 
-Ab 1.2.1 enthält die Mod keine eigene Freecam und belegt F4 nicht. Die Verfügbarkeit integrierter Lunar-Module wie Speclook und die Regeln für Mehrspielersitzungen bleiben unverändert.
+Seit 1.2.1 enthält die Mod keine eigene Freecam und belegt F4 nicht. Version 1.2.2 ergänzt eine Berechtigungsprüfung für das eingebaute Speclook von Lunar.
 
 ## Installation
 
@@ -19,6 +19,7 @@ Ab 1.2.1 enthält die Mod keine eigene Freecam und belegt F4 nicht. Die Verfügb
 
 | Funktion | Verhalten |
 | --- | --- |
+| Mods → Speclook | Auf regulären Multiplayer-Servern kann das vorhandene Modul mit der vom Server gemeldeten Minecraft-Berechtigung `COMMANDS_GAMEMASTER` oder höher verwendet werden. Es übernimmt die Taste, Geschwindigkeit und Schadensoption des bestehenden Profils. |
 | Mods → Inventory Sort | Im normalen Spielerinventar die mittlere Maustaste über einem Inventarplatz drücken. Sortiert Stapel nach dem angezeigten Namen in der Spielsprache. Leere Plätze kommen ans Ende. **Include Hotbar** bezieht die Schnellzugriffsleiste ein. |
 | Serverliste | Bei mindestens vier logischen Prozessoren können bis zu acht der üblichen Statusabfragen parallel laufen. Kleine Listen und bereits angepasste Threadpools bleiben unverändert. Das verringert Wartezeiten in der Warteschlange, die Netzwerklatenz einzelner Server bleibt gleich. |
 | Fog → Fog Density → Lava Fog Density | Direkt unter Water Fog Density. Das Fog-Modul muss aktiv sein. Bei 0,00 entfällt der zusätzliche Lavanebel bis zur normalen Sichtgrenze. 0,50 verdoppelt die Sichtweite in Lava und 1,00 entspricht dem normalen Nebel. 1,80 ist die höchste Dichte. Das Profil behält seinen bisherigen Wert. Wasser und Feuer-Overlay bleiben unverändert. |
@@ -29,6 +30,8 @@ Ab 1.2.1 enthält die Mod keine eigene Freecam und belegt F4 nicht. Die Verfügb
 | Multiplayer | Fehlende Vanilla-Rezepte erscheinen als anklickbare Bauvorlage im normalen Buch. Der Server bestimmt das automatische Einfüllen. Eigene Serverrezepte erscheinen, sobald der Server sie sendet. |
 
 Für die vollständige Rezeptliste den Filter „Nur herstellbar“ ausschalten. Im 2×2-Feld zeigt Minecraft nur passende Rezepte, an der Werkbank auch 3×3-Rezepte. Die lokalen Vorlagen können bei geänderten Serverrezepten abweichen.
+
+Für Speclook bleiben der Modulschalter und ausdrückliche Serversperren wirksam. Wenn Spielleiterrechte entfallen, endet die zusätzliche Verfügbarkeit. Einzelspieler, LAN-Welten, Realms und andere Module wie Freelook behalten ihre bisherigen Regeln. Der Client führt keine Befehle aus und ändert keine Berechtigungen.
 
 Die Sortierung verwendet reguläre Hotbar-Tauschaktionen und benötigt einen leeren Mauszeiger. Bei ausgeschaltetem **Include Hotbar** dient ein Hotbar-Platz vorübergehend als Tauschplatz und hat nach erfolgreichem Abschluss wieder seinen ursprünglichen Inhalt. Ausrüstung, Nebenhand, Crafting-Feld und Kisten bleiben unangetastet. Auf Servern kann eine abgelehnte Aktion die Sortierung unterbrechen.
 
@@ -58,7 +61,7 @@ Die fertige JAR liegt in `target/`. Die Datei mit dem Präfix `original-` ist ei
 
 Für die isolierten Windows-Tests `smoke/Run.ps1 -FixtureRoot <Verzeichnis>` mit gesetztem `JAVA_HOME` ausführen. Dort werden `fabric-loader-0.20.1.jar` und die zugehörigen ASM- und Mixin-Bibliotheken in `fabric-libs/` erwartet. Die beiden `lunar-platform-mappings-v26_3.jar` und `lunar-platform-mappings-v26_4.jar` kommen aus der eigenen Lunar-Installation oder dem Testverzeichnis.
 
-Die Tests prüfen Sortierfolgen, die Registrierung von Inventory Sort als einziges zusätzliches Modul, die Hotbar-Option mit einer simulierten Spielinstanz, die Platzermittlung und die Serverliste ohne Netzwerkzugriff.
+Die Tests prüfen Sortierfolgen, die Registrierung von Inventory Sort als einziges zusätzliches Modul, die Hotbar-Option mit einer simulierten Spielinstanz, die Platzermittlung und die Serverliste ohne Netzwerkzugriff. Für Speclook wird die von Fabric geladene Lunar-Klasse mit einer separaten Spielsimulation geprüft. Sie deckt Rechtewechsel, einen zweiten Server, Serververbote, LAN, Realms und das Trennen der Verbindung ab.
 
 Getestet werden unter anderem Outfit-Wechsel an einer simulierten Gegenstelle, geladene Mixins, Farbberechnung und Vanilla-Rezepte mit geladenen Item-Tags. Die Schildtests prüfen Rückseiten, Tiefenversatz, getrennte Glanzzustände und das Minecraft-Material mit Schildtextur, Rüstungsglanz und Alphatest. Ein simulierter Grafikprozessor prüft den ersten Bildaufbau, Farbwechsel und das Neuladen von Ressourcenpaketen. Er meldet einen Fehler, wenn während des Zeichnens eine Textur hochgeladen wird. Der Nebeltest prüft mehrere Dichtewerte, Feuerresistenz und die Zuschauerperspektive. Die tatsächliche Darstellung einzelner Schilde, insbesondere halbtransparenter Teile, muss im Spiel geprüft werden.
 
