@@ -39,11 +39,6 @@ public final class CheckFabric implements GameProvider {
                     "com.moonsworth.lunar.client.fezrnkshcocqyz.ptqluowbnpxkso.ymcojylhbgyccw",
                     "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList",
                     "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen",
-                    "net.minecraft.client.Minecraft",
-                    "net.minecraft.client.Camera",
-                    "net.minecraft.client.player.KeyboardInput",
-                    "net.minecraft.client.player.LocalPlayer",
-                    "net.minecraft.client.MouseHandler",
                     "com.moonsworth.lunar.client.szqtukmelnhzeu.nfqkzzifmvsonp.dqbagfpszzxphi.rvcbflfivcgxqe",
                     "com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.hltwtutvxkhjxp",
                     "com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.iuwrzvtzosljcy",
@@ -82,12 +77,10 @@ public final class CheckFabric implements GameProvider {
         int expected = Runtime.getRuntime().availableProcessors() >= 4 ? 8 : 5;
         if (pool.getCorePoolSize() != expected || pool.getPoolSize() != 0)
             throw new AssertionError("Unexpected server list scheduling");
-        for (String name : List.of("CameraCard", "SortCard")) {
-            var card = Class.forName("local.lunarplus.modules.ExtraModules$" + name, false, cl);
-            if (!Class.forName("com.moonsworth.lunar.client.szqtukmelnhzeu.rryjgwqvmdohei", false, cl)
-                    .isAssignableFrom(card)) throw new AssertionError("Missing card " + name);
-        }
-        System.out.println("PASS slot lookup, Lunar module types and idle server queue (" + expected + ")");
+        var card = Class.forName("local.lunarplus.modules.ExtraModules$SortCard", false, cl);
+        if (!Class.forName("com.moonsworth.lunar.client.szqtukmelnhzeu.rryjgwqvmdohei", false, cl)
+                .isAssignableFrom(card)) throw new AssertionError("Missing Inventory Sort card");
+        System.out.println("PASS slot lookup, Inventory Sort card and idle server queue (" + expected + ")");
     }
 
     private static void checkShieldMarker(ClassLoader loader) throws ReflectiveOperationException {
