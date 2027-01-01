@@ -36,6 +36,14 @@ public final class CheckFabric implements GameProvider {
         try {
             Class.forName("probe.WardrobeProbe", true, cl).getMethod("run").invoke(null);
             for (String target : List.of(
+                    "com.moonsworth.lunar.client.fezrnkshcocqyz.ptqluowbnpxkso.ymcojylhbgyccw",
+                    "net.minecraft.client.gui.screens.multiplayer.ServerSelectionList",
+                    "net.minecraft.client.gui.screens.inventory.AbstractContainerScreen",
+                    "net.minecraft.client.Minecraft",
+                    "net.minecraft.client.Camera",
+                    "net.minecraft.client.player.KeyboardInput",
+                    "net.minecraft.client.player.LocalPlayer",
+                    "net.minecraft.client.MouseHandler",
                     "com.moonsworth.lunar.client.szqtukmelnhzeu.nfqkzzifmvsonp.dqbagfpszzxphi.rvcbflfivcgxqe",
                     "com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.hltwtutvxkhjxp",
                     "com.moonsworth.lunar.client.zbyormkebtwscz.pctwyrwcbbpreg.iuwrzvtzosljcy",
@@ -56,9 +64,30 @@ public final class CheckFabric implements GameProvider {
                 System.out.println("PASS transformed " + target);
             }
             checkShieldMarker(cl);
+            checkExtras(cl);
             checkLavaFog(cl);
             System.out.println("PASS Plus Only on Fabric " + version);
         } catch (Exception e) { throw new RuntimeException(e); }
+    }
+
+    private static void checkExtras(ClassLoader cl) throws ReflectiveOperationException {
+        var type = Class.forName("local.lunarplus.sort.InventoryOrder", true, cl);
+        var hover = type.getDeclaredField("HOVER");
+        hover.setAccessible(true);
+        if (hover.get(null) == null) throw new AssertionError("Slot lookup missing");
+        var field = Class.forName("net.minecraft.client.gui.screens.multiplayer.ServerSelectionList", true, cl)
+                .getDeclaredField("THREAD_POOL");
+        field.setAccessible(true);
+        var pool = (java.util.concurrent.ThreadPoolExecutor) field.get(null);
+        int expected = Runtime.getRuntime().availableProcessors() >= 4 ? 8 : 5;
+        if (pool.getCorePoolSize() != expected || pool.getPoolSize() != 0)
+            throw new AssertionError("Unexpected server list scheduling");
+        for (String name : List.of("CameraCard", "SortCard")) {
+            var card = Class.forName("local.lunarplus.modules.ExtraModules$" + name, false, cl);
+            if (!Class.forName("com.moonsworth.lunar.client.szqtukmelnhzeu.rryjgwqvmdohei", false, cl)
+                    .isAssignableFrom(card)) throw new AssertionError("Missing card " + name);
+        }
+        System.out.println("PASS slot lookup, Lunar module types and idle server queue (" + expected + ")");
     }
 
     private static void checkShieldMarker(ClassLoader loader) throws ReflectiveOperationException {

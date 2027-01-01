@@ -95,6 +95,9 @@ public final class GlintProbe {
         test.draw(false, false);
         GlintTextures.preload(test::lookup);
         test.draw(true, false);
+        for (int i = 0; i < 120; i++) {
+            GlintTextures.preload(id -> { throw new AssertionError("Repeated lookup for " + id); });
+        }
         for (int color : new int[] {0xffff0000, 0xffff0000, 0xff00ff00}) {
             GlintTextures.invalidate();
             GlintTextures.preload(test::lookup);

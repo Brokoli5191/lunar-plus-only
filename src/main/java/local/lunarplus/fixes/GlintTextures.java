@@ -38,14 +38,24 @@ public final class GlintTextures {
     /** The only place where new GPU work is allowed. Vanilla needs its original textures
      * even if the colorizer is off or our tinted textures are already cached. */
     public static void beginFrame(Minecraft client) {
-        invalidate();
-        if (loadFailed || client == null || !client.isGameLoadFinished()) return;
+        colored = false;
+        if (loadFailed || client == null || !client.isGameLoadFinished()) {
+            invalidate();
+            return;
+        }
         var device = RenderSystem.tryGetDevice();
-        if (device == null) return;
+        if (device == null) {
+            invalidate();
+            return;
+        }
         try {
             if (device.createCommandEncoder() instanceof FrontendCommandEncoder encoder
-                    && encoder.isInRenderPass()) return;
+                    && encoder.isInRenderPass()) {
+                invalidate();
+                return;
+            }
             if (textures == null || textures.manager != client.getTextureManager()) {
+                invalidate();
                 textures = new GlintSource(client.getTextureManager());
             }
             preload(textures);
@@ -67,6 +77,9 @@ public final class GlintTextures {
     }
 
     static void preload(Function<Identifier, GpuTextureView> lookup) {
+        // Release, reload and manager changes invalidate both references. Reuse valid
+        // views between frames instead of making four reflective calls per frame.
+        if (shieldReady() && itemBase != null && !itemBase.isClosed()) return;
         var armor = lookup.apply(ItemFeatureRenderer.ENCHANTED_GLINT_ARMOR);
         itemBase = lookup.apply(ItemFeatureRenderer.ENCHANTED_GLINT_ITEM);
         armorBase = armor;

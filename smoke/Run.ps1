@@ -25,6 +25,11 @@ foreach ($v in '26.3','26.4') {
   $libs = (Get-ChildItem "$root/lib/$v" -Filter '*.jar' | Where-Object Name -ne 'classpath.jar').FullName -join ';'
   $files = "$Lunar;$mapping;$libs;$probe"
   New-Item -Path "$game/mods" -ItemType Directory -Force | Out-Null
+  & "$Jdk/bin/javac.exe" -proc:none -cp "$Lunar;$root/lib/$v/classpath.jar;$artifact" -d $probe "$PSScriptRoot/CardCheck.java"
+  if ($LASTEXITCODE -ne 0) {throw 'Module probe compilation failed'}
+  & "$Jdk/bin/java.exe" "-Duser.home=$game" "-Dlunar.dataDir=$game/data" "-Djava.awt.headless=true" -cp "$files;$artifact" CardCheck *> "$game/cards.log"
+  Get-Content "$game/cards.log" -Tail 4
+  if ($LASTEXITCODE -ne 0 -or !(Select-String -Quiet -SimpleMatch 'PASS native Lunar profile' -Path "$game/cards.log")) {throw "Card test failed for $v"}
   Copy-Item -LiteralPath $artifact -Destination "$game/mods/fabric26.jar" -Force
   Push-Location $game
   try {

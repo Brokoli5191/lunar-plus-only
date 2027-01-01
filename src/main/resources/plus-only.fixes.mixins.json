@@ -4,6 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": ["LavaDensity", "LavaEnvironment", "FoilMarker", "CustomShield", "ShieldRenderer",
              "RiptidePose", "GlintFrame", "EquipmentGlint", "TextureCleanup",
-             "LocalRecipeBook", "RecipePreview", "WorldRecipes"],
+             "LocalRecipeBook", "RecipePreview", "WorldRecipes",
+             "ModuleList", "ServerListWorkers", "InventorySort", "CameraInput",
+             "CameraView", "CameraLook", "CameraControls", "CameraDamage"],
   "injectors": {"defaultRequire": 1}
 }

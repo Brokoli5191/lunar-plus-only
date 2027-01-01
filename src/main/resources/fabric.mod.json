@@ -4,7 +4,7 @@
   "name": "Lunar Plus Only",
   "version": "${project.version}",
   "environment": "client",
-  "description": "Local wardrobe preferences, crafting recipes, lava fog and rendering fixes for Lunar Client.",
+  "description": "Lunar camera, inventory sorting, server list, wardrobe preferences, crafting recipes, fog and rendering fixes.",
   "license": "AGPL-3.0-or-later",
   "mixins": ["plus-only.mixins.json", "plus-only.alternate.mixins.json", "plus-only.fixes.mixins.json"],
   "depends": {"fabricloader": "*", "minecraft": ["26.3", "26.4"], "java": ">=25"},
